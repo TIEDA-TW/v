@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>影片預覽</title><body style="background:#0a1120;color:white;text-align:center;padding:25vh 5vw;font:18px system-ui"><p>正在開啟影片…</p><script>
+(async()=>{
+const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),v=>v.charCodeAt(0))
+const h=location.hash.slice(1)
+if(!/^[a-zA-Z0-9_-]{22}$/.test(h))throw Error()
+const k=await crypto.subtle.importKey('raw',decode(h),'AES-GCM',false,['decrypt'])
+const b=decode('gQJh5lCsYEN9LNPfDUaO3sLf/zLULKiBXFJWBS8/wtalO1ywdISkNvvPg15nXR60+QQMa5RhyCC6w9hF')
+const result=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))
+location.replace('https://tieda-tw.github.io/v-0d08f9072964495f836e/#'+Array.from(new Uint8Array(result),x=>x.toString(16).padStart(2,'0')).join(''))
+})().catch(()=>document.querySelector('p').textContent='請使用完整分享連結，包含 # 後面的字元。')
+</script></body></html>
